@@ -1,11 +1,28 @@
 /* ==========================================================================
-   Jason Franklin | JAFFLE Media — Television, Video & Audio Production
-   Zero-reflow GPU scroll choreography + Vimeo showreel integration
+   Jason Franklin | JAFFLE Media — Broadcast-Quality Video & Audio Worldwide
+   Zero-reflow GPU scroll choreography + native HD showreel + standalone audio
    ========================================================================== */
 
-const VIMEO_ID = "599446048";
+// Configure live delivery for static GitHub Pages launch:
+// - Set `endpoint` to your Formspree / Web3Forms URL (e.g. "https://formspree.io/f/xxxxxxx")
+//   for direct background POST delivery without leaving the page.
+// - Set `contactEmail` to Jason's real inbox for fallback email launch.
+const FORM_CONFIG = {
+  endpoint: "",
+  contactEmail: ""
+};
 
 const PRODUCTION_CREDITS = {
+  storm: {
+    eyebrow: "NRMA INSURANCE & NETWORK TEN · BUSINESS BRANDED CONTENT",
+    title: "Storm Season — Branded Television Content",
+    img: "https://images.unsplash.com/photo-1784407089139-0ea7d4c10c0d?auto=format&fit=crop&w=1400&q=85",
+    metric: "Branded Content",
+    summary:
+      "Branded television content produced for Network Ten and NRMA Insurance—demonstrating how broadcast-grade narrative, picture, and audio turn a commercial brand message into television audiences remember.",
+    network: "NRMA Insurance & Network Ten",
+    role: "Branded Content Producer"
+  },
   bhg: {
     eyebrow: "SEVEN NETWORK · FLAGSHIP TELEVISION",
     title: "Better Homes & Gardens",
@@ -25,16 +42,6 @@ const PRODUCTION_CREDITS = {
       "Series Producer for SBS's Destination Flavour—crafting visually rich, character-driven storytelling designed to hold audience attention from the opening sequence through final credits.",
     network: "SBS",
     role: "Series Producer"
-  },
-  storm: {
-    eyebrow: "NETWORK TEN & NRMA INSURANCE · BRANDED CONTENT",
-    title: "Storm Season",
-    img: "https://images.unsplash.com/photo-1784407089139-0ea7d4c10c0d?auto=format&fit=crop&w=1400&q=85",
-    metric: "Branded Content",
-    summary:
-      "Branded television content produced for Network Ten and NRMA Insurance—demonstrating how broadcast-grade narrative, picture, and audio turn a brand message into television audiences remember.",
-    network: "Network Ten & NRMA Insurance",
-    role: "Branded Content Producer"
   }
 };
 
@@ -47,7 +54,7 @@ const PRODUCTION_CREDITS = {
   }
 
   function formatTime(sec) {
-    if (!Number.isFinite(sec) || sec <= 0) return "";
+    if (!Number.isFinite(sec) || sec < 0) return "00:00";
     const s = Math.floor(sec);
     const m = Math.floor(s / 60);
     const rem = s % 60;
@@ -61,7 +68,7 @@ const PRODUCTION_CREDITS = {
     });
   });
 
-  // Smooth scrolling for nav & anchor links (replaces global CSS scroll-behavior)
+  // Smooth scrolling for nav & anchor links
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (e) => {
       const id = link.getAttribute("href");
@@ -75,56 +82,29 @@ const PRODUCTION_CREDITS = {
   });
 
   // ------------------------------------------------------------------------
-  // 1. Real Vimeo Showreel Embed (https://vimeo.com/599446048)
+  // 1. Native HTML5 Primary Showreel Player (assets/jason-showreel.mp4)
   // ------------------------------------------------------------------------
   const proPlayer = document.getElementById("proPlayer");
-  const proReelPoster = document.getElementById("proReelPoster");
-  const proVimeoSlot = document.getElementById("proVimeoSlot");
+  const proVideo = document.getElementById("proReelVideo");
   const proPlayOverlay = document.getElementById("proPlayOverlay");
-  const proPlayLabel = document.getElementById("proPlayLabel");
-  const proReelTitleLabel = document.getElementById("proReelTitleLabel");
+  const proPlayDur = document.getElementById("proPlayDur");
+  const proInlinePlayBtn = document.getElementById("proInlinePlayBtn");
+  const proIconPlay = document.getElementById("proIconPlay");
+  const proIconPause = document.getElementById("proIconPause");
+  const proScrubRail = document.getElementById("proScrubRail");
+  const proScrubRange = document.getElementById("proScrubRange");
+  const proScrubProgress = document.getElementById("proScrubProgress");
+  const proScrubKnob = document.getElementById("proScrubKnob");
+  const proScrubTime = document.getElementById("proScrubTime");
+  const proMuteBtn = document.getElementById("proMuteBtn");
+  const proIconVolOn = document.getElementById("proIconVolOn");
+  const proIconVolOff = document.getElementById("proIconVolOff");
   const proTheaterBtn = document.getElementById("proTheaterBtn");
-  const reelModalTitle = document.getElementById("reelModalTitle");
+  const workPlayReelBtn = document.getElementById("workPlayReelBtn");
 
-  function createVimeoIframe(autoplay = true) {
-    const iframe = document.createElement("iframe");
-    const params = new URLSearchParams({
-      autoplay: autoplay ? "1" : "0",
-      title: "0",
-      byline: "0",
-      portrait: "0",
-      color: "ffffff",
-      dnt: "1"
-    });
-    iframe.src = `https://player.vimeo.com/video/${VIMEO_ID}?${params.toString()}`;
-    iframe.title = "Jason Franklin — JAFFLE Media Showreel";
-    iframe.allow = "autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media";
-    iframe.allowFullscreen = true;
-    return iframe;
-  }
+  let hasStartedReelOnce = false;
 
-  // Opportunistically fetch real Vimeo thumbnail, title & duration via oEmbed
-  fetch(`https://vimeo.com/api/oembed.json?url=https%3A%2F%2Fvimeo.com%2F${VIMEO_ID}&width=1280`)
-    .then((res) => (res.ok ? res.json() : null))
-    .then((data) => {
-      if (!data) return;
-      if (data.thumbnail_url && proReelPoster) {
-        proReelPoster.src = data.thumbnail_url;
-      }
-      if (data.title) {
-        if (proReelTitleLabel) proReelTitleLabel.textContent = data.title.toUpperCase();
-        if (reelModalTitle) reelModalTitle.textContent = data.title;
-      }
-      if (data.duration && proPlayLabel) {
-        const dur = formatTime(data.duration);
-        if (dur) proPlayLabel.innerHTML = `PLAY SHOWREEL &nbsp;•&nbsp; ${dur}`;
-      }
-    })
-    .catch(() => {
-      // Keep crisp fallback poster & label silently
-    });
-
-  // Smooth ease-out programmatic scroll (used when Play is clicked before showreel finishes enlarging)
+  // Smooth ease-out programmatic scroll when Play is clicked before enlargement finishes
   let activeAutoScrollRaf = null;
 
   function cancelAutoScroll() {
@@ -151,7 +131,7 @@ const PRODUCTION_CREDITS = {
     const startTime = performance.now();
     function step(now) {
       const t = clamp((now - startTime) / duration, 0, 1);
-      const eased = 1 - Math.pow(1 - t, 4); // Smooth Apple ease-out quart
+      const eased = 1 - Math.pow(1 - t, 4);
       window.scrollTo(0, startY + delta * eased);
       renderScrollFrame();
       if (t < 1) {
@@ -163,47 +143,124 @@ const PRODUCTION_CREDITS = {
     activeAutoScrollRaf = requestAnimationFrame(step);
   }
 
-  function startInlineVimeo() {
-    if (!proPlayer || !proVimeoSlot || proPlayer.classList.contains("is-playing")) return;
-    proVimeoSlot.innerHTML = "";
-    proVimeoSlot.appendChild(createVimeoIframe(true));
-    proVimeoSlot.hidden = false;
-    proPlayer.classList.add("is-playing");
+  function syncInlinePlayerUI() {
+    if (!proVideo) return;
+    const playing = !proVideo.paused && !proVideo.ended;
+    proPlayer.classList.toggle("is-playing", playing);
+    if (proIconPlay) proIconPlay.hidden = playing;
+    if (proIconPause) proIconPause.hidden = !playing;
 
-    // If played before showreel finishes enlarging, smoothly scroll to full max-size point
-    measureLayout();
-    if (window.scrollY < metrics.stageExpandEnd - 4) {
-      animateScrollTo(Math.round(metrics.stageExpandEnd), 700);
+    const dur = proVideo.duration || 234;
+    const cur = hasStartedReelOnce ? (proVideo.currentTime || 0) : 0;
+    const pct = clamp((cur / dur) * 100, 0, 100);
+    if (proScrubProgress) proScrubProgress.style.width = `${pct.toFixed(2)}%`;
+    if (proScrubKnob) proScrubKnob.style.left = `${pct.toFixed(2)}%`;
+    if (proScrubRange) proScrubRange.value = String(Math.round(pct * 10));
+    if (proScrubTime) proScrubTime.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+    if (proPlayDur) proPlayDur.textContent = formatTime(dur);
+  }
+
+  function toggleInlineVideo() {
+    if (!proVideo) return;
+    if (proVideo.paused || proVideo.ended) {
+      if (!hasStartedReelOnce || proVideo.ended) {
+        hasStartedReelOnce = true;
+        proVideo.currentTime = 0;
+      }
+      proVideo.play().catch(() => {});
+
+      // If played before showreel finishes enlarging, smoothly scroll to full max-size point
+      measureLayout();
+      if (window.scrollY < metrics.stageExpandEnd - 4) {
+        animateScrollTo(Math.round(metrics.stageExpandEnd), 700);
+      }
+    } else {
+      proVideo.pause();
     }
   }
 
-  function stopInlineVimeo() {
-    if (!proPlayer || !proVimeoSlot) return;
-    proVimeoSlot.innerHTML = "";
-    proVimeoSlot.hidden = true;
-    proPlayer.classList.remove("is-playing");
-  }
+  if (proVideo) {
+    proVideo.addEventListener("loadedmetadata", syncInlinePlayerUI);
+    proVideo.addEventListener("play", syncInlinePlayerUI);
+    proVideo.addEventListener("pause", syncInlinePlayerUI);
+    proVideo.addEventListener("ended", syncInlinePlayerUI);
+    proVideo.addEventListener("timeupdate", syncInlinePlayerUI);
+    proVideo.addEventListener("seeked", syncInlinePlayerUI);
 
-  if (proPlayOverlay) {
-    proPlayOverlay.addEventListener("click", (e) => {
-      e.stopPropagation();
-      startInlineVimeo();
+    if (proPlayOverlay) {
+      proPlayOverlay.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleInlineVideo();
+      });
+    }
+
+    proVideo.addEventListener("click", () => {
+      toggleInlineVideo();
     });
+
+    if (proInlinePlayBtn) {
+      proInlinePlayBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleInlineVideo();
+      });
+    }
+
+    function applySeekRatio(ratio) {
+      hasStartedReelOnce = true;
+      const dur = proVideo.duration || 234;
+      const target = clamp(ratio, 0, 1) * dur;
+      proVideo.currentTime = target;
+      const pct = clamp(ratio, 0, 1) * 100;
+      if (proScrubProgress) proScrubProgress.style.width = `${pct.toFixed(2)}%`;
+      if (proScrubKnob) proScrubKnob.style.left = `${pct.toFixed(2)}%`;
+      if (proScrubTime) proScrubTime.textContent = `${formatTime(target)} / ${formatTime(dur)}`;
+    }
+
+    if (proScrubRange) {
+      proScrubRange.addEventListener("click", (e) => e.stopPropagation());
+      proScrubRange.addEventListener("input", () => {
+        applySeekRatio(Number(proScrubRange.value) / 1000);
+      });
+      proScrubRange.addEventListener("change", () => {
+        applySeekRatio(Number(proScrubRange.value) / 1000);
+      });
+    }
+
+    if (proScrubRail) {
+      proScrubRail.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const rect = proScrubRail.getBoundingClientRect();
+        if (rect.width > 0) {
+          const ratio = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+          if (proScrubRange) proScrubRange.value = String(Math.round(ratio * 1000));
+          applySeekRatio(ratio);
+        }
+      });
+    }
+
+    if (proMuteBtn) {
+      proMuteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        proVideo.muted = !proVideo.muted;
+        if (proIconVolOn) proIconVolOn.hidden = proVideo.muted;
+        if (proIconVolOff) proIconVolOff.hidden = !proVideo.muted;
+      });
+    }
+
+    if (proTheaterBtn) {
+      proTheaterBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const t = hasStartedReelOnce ? (proVideo.currentTime || 0) : 0;
+        proVideo.pause();
+        openReelModal(t);
+      });
+    }
   }
 
-  if (proPlayer) {
-    proPlayer.addEventListener("click", () => {
-      if (!proPlayer.classList.contains("is-playing")) {
-        startInlineVimeo();
-      }
-    });
-  }
-
-  if (proTheaterBtn) {
-    proTheaterBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      stopInlineVimeo();
-      openReelModal();
+  if (workPlayReelBtn) {
+    workPlayReelBtn.addEventListener("click", () => {
+      if (proVideo && !proVideo.paused) proVideo.pause();
+      openReelModal(0);
     });
   }
 
@@ -275,7 +332,6 @@ const PRODUCTION_CREDITS = {
 
     const activeRatio = clamp(localProgress, 0, 1);
 
-    // Pure GPU scaleY (left vertical) & scaleX (right horizontal) — 1:1 exact sync, zero layout reflow
     for (let i = 0; i < chapterBars.length; i += 1) {
       const ratio = i < idx ? 1 : i > idx ? 0 : activeRatio;
       const rStr = ratio.toFixed(4);
@@ -289,12 +345,10 @@ const PRODUCTION_CREDITS = {
     const sy = window.scrollY;
     const { isMobile } = metrics;
 
-    // A. Floating Pill Nav compression on scroll
     if (proNav) {
       proNav.classList.toggle("is-scrolled", sy > 56);
     }
 
-    // B. Sticky Showreel Stage — 100% locked to native scrollY (zero lerp desync)
     if (proStageShell) {
       const expandProg = clamp(sy / Math.max(1, metrics.stageExpandEnd), 0, 1);
       const holdProg = clamp(
@@ -327,7 +381,6 @@ const PRODUCTION_CREDITS = {
       }
     }
 
-    // C. Sticky 3-Act Craft Stage — 1:1 synced left vertical + right horizontal bars
     if (proStickyTrack) {
       const craftTopNow = metrics.craftTrackTop - sy;
       const rawProgress = clamp((metrics.craftStickyTop - craftTopNow) / metrics.craftScrollable, 0, 1);
@@ -381,13 +434,12 @@ const PRODUCTION_CREDITS = {
     renderScrollFrame();
   });
 
-  // Initial pass
   setChapter(0, 0);
   measureLayout();
   renderScrollFrame();
 
   // ------------------------------------------------------------------------
-  // 3. IntersectionObserver Reveals + Tier Cascade + Smooth Numeric Counters
+  // 4. IntersectionObserver Reveals + Tier Cascade + Smooth Numeric Counters
   // ------------------------------------------------------------------------
   const revealEls = document.querySelectorAll(".pro-reveal, .pro-tier-reveal");
   const revealObserver = new IntersectionObserver(
@@ -436,7 +488,7 @@ const PRODUCTION_CREDITS = {
   counterEls.forEach((el) => counterObserver.observe(el));
 
   // ------------------------------------------------------------------------
-  // 4. Cursor-Tracking Spotlights, 3D Tier Tilt & Magnetic Buttons
+  // 5. Cursor-Tracking Spotlights, 3D Tier Tilt & Magnetic Buttons
   // ------------------------------------------------------------------------
   if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
     document.querySelectorAll(".spotlight-card").forEach((card) => {
@@ -480,10 +532,10 @@ const PRODUCTION_CREDITS = {
   }
 
   // ------------------------------------------------------------------------
-  // 5. Modals (Vimeo Theater, Broadcast Credit, Direct Enquiry)
+  // 6. Modals (Showreel Theater, Credit Details, Direct Enquiry Form)
   // ------------------------------------------------------------------------
   const reelModal = document.getElementById("reelModal");
-  const modalVimeoSlot = document.getElementById("modalVimeoSlot");
+  const modalReelVideo = document.getElementById("modalReelVideo");
   const caseModal = document.getElementById("caseModal");
   const bookingModal = document.getElementById("bookingModal");
   const allModals = [reelModal, caseModal, bookingModal];
@@ -501,14 +553,16 @@ const PRODUCTION_CREDITS = {
       m.setAttribute("aria-hidden", "true");
     });
     document.body.style.overflow = "";
-    if (modalVimeoSlot) modalVimeoSlot.innerHTML = "";
+    if (modalReelVideo && !modalReelVideo.paused) {
+      modalReelVideo.pause();
+    }
   }
 
-  function openReelModal() {
+  function openReelModal(startSec = 0) {
     openModal(reelModal);
-    if (modalVimeoSlot) {
-      modalVimeoSlot.innerHTML = "";
-      modalVimeoSlot.appendChild(createVimeoIframe(true));
+    if (modalReelVideo) {
+      modalReelVideo.currentTime = startSec;
+      modalReelVideo.play().catch(() => {});
     }
   }
 
@@ -544,33 +598,111 @@ const PRODUCTION_CREDITS = {
     });
   });
 
+  // Enquiry Form with Validation, Real Endpoint POST Support & Mailto Fallback
   const bookingForm = document.getElementById("bookingForm");
+  const bookingError = document.getElementById("bookingError");
+  const bookingSubmitBtn = document.getElementById("bookingSubmitBtn");
   const bookingSuccess = document.getElementById("bookingSuccess");
-  const budgetBtns = document.querySelectorAll("#budgetPills button");
+  const bookingSuccessTitle = document.getElementById("bookingSuccessTitle");
+  const bookingSuccessMsg = document.getElementById("bookingSuccessMsg");
+  const bookingMailtoLink = document.getElementById("bookingMailtoLink");
+  const serviceBtns = document.querySelectorAll("#servicePills button");
+  const selectedServiceInput = document.getElementById("selectedServiceInput");
 
-  function selectBudget(val) {
-    budgetBtns.forEach((btn) => {
+  function selectService(val) {
+    if (selectedServiceInput) selectedServiceInput.value = val;
+    serviceBtns.forEach((btn) => {
       btn.classList.toggle("is-selected", btn.dataset.value === val);
     });
   }
 
-  budgetBtns.forEach((btn) => {
-    btn.addEventListener("click", () => selectBudget(btn.dataset.value));
+  serviceBtns.forEach((btn) => {
+    btn.addEventListener("click", () => selectService(btn.dataset.value));
   });
 
   document.querySelectorAll("[data-open-booking]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
       bookingForm.hidden = false;
       bookingSuccess.hidden = true;
-      if (trigger.dataset.tier) selectBudget(trigger.dataset.tier);
+      if (bookingError) {
+        bookingError.hidden = true;
+        bookingError.textContent = "";
+      }
+      if (trigger.dataset.tier) selectService(trigger.dataset.tier);
       openModal(bookingModal);
     });
   });
 
-  bookingForm.addEventListener("submit", (e) => {
+  bookingForm.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (bookingError) {
+      bookingError.hidden = true;
+      bookingError.textContent = "";
+    }
+
+    const fd = new FormData(bookingForm);
+    const name = String(fd.get("name") || "").trim();
+    const email = String(fd.get("email") || "").trim();
+    const location = String(fd.get("location") || "").trim();
+    const service = String(fd.get("service") || "General Production").trim();
+    const vision = String(fd.get("vision") || "").trim();
+
+    if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !vision) {
+      if (bookingError) {
+        bookingError.textContent = "Please enter your name, a valid email address, and a brief note about your project.";
+        bookingError.hidden = false;
+      }
+      return;
+    }
+
+    const payload = { name, email, location: location || "Not specified", service, project: vision };
+
+    // Path A: Real static-site POST delivery when Formspree/Web3Forms endpoint is configured
+    if (FORM_CONFIG.endpoint) {
+      bookingSubmitBtn.disabled = true;
+      bookingSubmitBtn.textContent = "Sending to Jason...";
+      try {
+        const res = await fetch(FORM_CONFIG.endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        bookingForm.hidden = true;
+        bookingSuccess.hidden = false;
+        bookingSuccessTitle.textContent = "Message Sent to Jason";
+        bookingSuccessMsg.textContent = `Thanks, ${name}. Your ${service.toLowerCase()} enquiry has been delivered directly to Jason Franklin at JAFFLE Media.`;
+        if (bookingMailtoLink) bookingMailtoLink.hidden = true;
+        bookingForm.reset();
+      } catch (err) {
+        if (bookingError) {
+          bookingError.textContent = "Could not send right now—please check your connection and try again.";
+          bookingError.hidden = false;
+        }
+      } finally {
+        bookingSubmitBtn.disabled = false;
+        bookingSubmitBtn.textContent = "Discuss Your Project →";
+      }
+      return;
+    }
+
+    // Path B: Preview / pre-launch mode (no endpoint configured yet)
+    const subject = encodeURIComponent(`JAFFLE Media Enquiry — ${service} (${name})`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nLocation / Timezone: ${location || "Not specified"}\nService: ${service}\n\nProject Details:\n${vision}`
+    );
+    const mailtoHref = `mailto:${FORM_CONFIG.contactEmail}?subject=${subject}&body=${body}`;
+
     bookingForm.hidden = true;
     bookingSuccess.hidden = false;
+    bookingSuccessTitle.textContent = "Enquiry Ready to Send";
+    bookingSuccessMsg.textContent = FORM_CONFIG.contactEmail
+      ? `Thanks, ${name}. Click below to send your ${service.toLowerCase()} enquiry straight to Jason Franklin via your email app.`
+      : `Thanks, ${name}. Form validation passed for "${service}"—connect Jason's email address or a Formspree/Web3Forms endpoint in app.js before launch so enquiries deliver directly to his inbox.`;
+    if (bookingMailtoLink) {
+      bookingMailtoLink.href = mailtoHref;
+      bookingMailtoLink.hidden = !FORM_CONFIG.contactEmail;
+    }
     bookingForm.reset();
   });
 })();

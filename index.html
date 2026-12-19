@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jason Franklin | JAFFLE Media — Television, Video &amp; Audio Production</title>
+  <title>Jason Franklin | JAFFLE Media — Broadcast-Quality Video &amp; Audio Worldwide</title>
   <meta
     name="description"
-    content="TV commercial-quality video and audio for your business, produced directly by television executive producer Jason Franklin through JAFFLE Media."
+    content="Broadcast-quality video and audio for businesses worldwide. Work directly with Jason Franklin, an independent television executive producer with 25+ years experience, through JAFFLE Media."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,7 +19,7 @@
 <body class="theme-pro" id="siteRoot">
   <div class="pro-ambient-grid" aria-hidden="true"></div>
 
-  <!-- Floating Wide Frosted Pill Navbar (Compresses Smoothly on Scroll) -->
+  <!-- Simplified Floating Pill Navbar: Services | Our Work | About Jason | Discuss Your Project -->
   <header class="pro-nav-wrap" id="proNavWrap">
     <div class="pro-nav" id="proNav">
       <a href="#pro-top" class="pro-logo" aria-label="Jason Franklin — JAFFLE Media">
@@ -27,15 +27,12 @@
         <span class="pro-logo__sub">JAFFLE MEDIA</span>
       </a>
       <nav class="pro-nav__links" aria-label="Main navigation">
-        <a href="#proStageTrack">Showreel</a>
-        <a href="#pro-craft">Direct EP</a>
-        <a href="#pro-about">About</a>
-        <a href="#pro-results">Credits</a>
-        <a href="#pro-process">Services</a>
-        <a href="#pro-faq">FAQ</a>
+        <a href="#services">Services</a>
+        <a href="#our-work">Our Work</a>
+        <a href="#about-jason">About Jason</a>
       </nav>
       <button class="pro-btn pro-btn--white pro-btn--nav magnetic" data-open-booking type="button">
-        <span>Work With Jason</span>
+        <span>Discuss Your Project</span>
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -44,7 +41,7 @@
   </header>
 
   <main id="pro-top">
-    <!-- HERO + SCROLL-DRIVEN VIMEO SHOWREEL VIEWPORT -->
+    <!-- HERO + PRIMARY SHOWREEL (NATIVE HTML5 VIDEO) -->
     <section class="pro-hero" id="proHero">
       <div class="pro-studio-halo" id="proStudioHalo" aria-hidden="true"></div>
 
@@ -54,19 +51,25 @@
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
             </svg>
-            <span>Independent Television, Video &amp; Audio Producer · JAFFLE Media</span>
+            <span>Direct With an Executive Producer · 25+ Years in Television · Worldwide</span>
           </div>
 
           <h1 class="pro-h1 pro-enter" style="--d: 85ms">
-            TV Commercial-Quality<br />Video &amp; Audio for Your Business.
+            Broadcast-quality video and audio<br />for businesses worldwide
           </h1>
 
-          <div class="pro-hero__actions pro-enter" style="--d: 180ms">
+          <p class="pro-lead pro-enter" style="--d: 160ms">
+            Work directly with Jason Franklin, an independent producer with more than 25 years in
+            television. Through JAFFLE Media, Jason creates website videos, sizzle reels, branded
+            content and standalone audio for businesses.
+          </p>
+
+          <div class="pro-hero__actions pro-enter" style="--d: 235ms">
             <button class="pro-btn pro-btn--white pro-btn--bloom magnetic" data-open-booking type="button">
-              <span>Work Directly With Jason</span>
+              <span>Discuss Your Project</span>
             </button>
-            <a class="pro-btn pro-btn--glass magnetic" href="#pro-results">
-              <span>View Broadcast Credits</span>
+            <a class="pro-btn pro-btn--glass magnetic" href="#our-work">
+              <span>Explore Our Work</span>
             </a>
           </div>
         </div>
@@ -74,48 +77,84 @@
         <!-- Sticky Showreel Stage: Compact -> Enlarges -> Pinned Hold with Bottom Edge Progress Line -->
         <div class="pro-stage-track" id="proStageTrack">
           <div class="pro-stage-sticky" id="proStageSticky">
-            <div class="pro-stage-perspective pro-enter" style="--d: 340ms" id="pro-stage">
+            <div class="pro-stage-perspective pro-enter" style="--d: 320ms" id="pro-stage">
               <div class="pro-stage-shell" id="proStageShell">
                 <div class="pro-bezel" id="proBezel">
-                  <div class="pro-player" id="proPlayer" data-vimeo-id="599446048">
-                    <!-- Poster shown until user clicks Play (auto-enhanced via Vimeo oEmbed if public) -->
-                    <img
-                      class="pro-player__poster"
-                      id="proReelPoster"
-                      src="./assets/reel-hero-pro.jpg"
-                      alt="Jason Franklin — JAFFLE Media Showreel"
-                    />
+                  <div class="pro-player" id="proPlayer">
+                    <video
+                      id="proReelVideo"
+                      src="./assets/jason-showreel.mp4#t=0.5"
+                      playsinline
+                      webkit-playsinline
+                      preload="metadata"
+                    ></video>
                     <div class="pro-player__scrim" id="proPlayerScrim"></div>
                     <div class="pro-player__sheen" aria-hidden="true"></div>
-
-                    <!-- Real Vimeo Iframe Container (mounted on click for instant load & full native controls) -->
-                    <div class="pro-vimeo-slot" id="proVimeoSlot" hidden></div>
 
                     <!-- Center Frosted-Glass Play Control -->
                     <button
                       class="pro-play-control"
                       id="proPlayOverlay"
                       type="button"
-                      aria-label="Play Jason Franklin Showreel on Vimeo"
+                      aria-label="Play Jason Franklin Primary Showreel"
                     >
                       <span class="pro-play-orb" aria-hidden="true">
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
                           <path d="M4.5 2.8l9 5.2-9 5.2V2.8z" />
                         </svg>
                       </span>
-                      <span class="pro-play-label" id="proPlayLabel">PLAY SHOWREEL &nbsp;•&nbsp; JASON FRANKLIN</span>
+                      <span class="pro-play-label" id="proPlayLabel">PLAY SHOWREEL &nbsp;•&nbsp; <span id="proPlayDur">03:54</span></span>
                     </button>
 
-                    <!-- Clean Cinema Spec Footer on Poster State -->
-                    <div class="pro-poster-meta" id="proPosterMeta">
-                      <div class="pro-poster-meta__left">
-                        <span class="pro-rec-dot" aria-hidden="true"></span>
-                        <span class="mono" id="proReelTitleLabel">JAFFLE MEDIA · PRODUCTION SHOWREEL</span>
+                    <!-- Interactive Cinema Playback Controls -->
+                    <div class="pro-scrubber" id="proScrubber">
+                      <div class="pro-scrubber__rail" id="proScrubRail">
+                        <div class="pro-scrubber__progress" id="proScrubProgress"></div>
+                        <div class="pro-scrubber__knob" id="proScrubKnob"></div>
+                        <input
+                          class="pro-scrubber__input"
+                          id="proScrubRange"
+                          type="range"
+                          min="0"
+                          max="1000"
+                          step="1"
+                          value="0"
+                          aria-label="Seek showreel timeline"
+                        />
                       </div>
-                      <div class="pro-poster-meta__right">
-                        <button class="pro-ctrl-pill" id="proTheaterBtn" type="button">
-                          Theater View ↗
-                        </button>
+                      <div class="pro-scrubber__bar">
+                        <div class="pro-scrubber__left">
+                          <button class="pro-ctrl-btn" id="proInlinePlayBtn" type="button" aria-label="Play or pause showreel">
+                            <svg id="proIconPlay" width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+                              <path d="M4 2.5l9.5 5.5L4 13.5V2.5z" />
+                            </svg>
+                            <svg id="proIconPause" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" hidden>
+                              <rect x="3.5" y="2.5" width="3.2" height="11" rx="0.8" />
+                              <rect x="9.3" y="2.5" width="3.2" height="11" rx="0.8" />
+                            </svg>
+                          </button>
+                          <span class="mono" id="proScrubTime">00:00 / 03:54</span>
+                        </div>
+                        <div class="pro-scrubber__right">
+                          <span class="pro-hd-tag">HD</span>
+                          <button class="pro-ctrl-btn" id="proMuteBtn" type="button" aria-label="Mute or unmute audio">
+                            <svg id="proIconVolOn" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                            </svg>
+                            <svg id="proIconVolOff" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden>
+                              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                              <line x1="23" y1="9" x2="17" y2="15" />
+                              <line x1="17" y1="9" x2="23" y2="15" />
+                            </svg>
+                          </button>
+                          <button class="pro-ctrl-btn" id="proTheaterBtn" type="button" aria-label="Open theater view">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+                            </svg>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -128,7 +167,7 @@
 
                 <div class="pro-stage-cue" id="proStageCue" aria-hidden="true">
                   <span class="pro-stage-cue__dot"></span>
-                  <span class="pro-stage-cue__label">NEXT UP · DIRECT WITH JASON FRANKLIN</span>
+                  <span class="pro-stage-cue__label">NEXT UP · SERVICES — WHAT YOU CAN COMMISSION</span>
                   <span class="mono pro-stage-cue__pct" id="proStageCuePct">0%</span>
                 </div>
               </div>
@@ -138,343 +177,410 @@
       </div>
     </section>
 
-    <!-- STICKY 3-ACT STORYTELLING STAGE — DIRECT WITH JASON -->
-    <section class="pro-sticky-section" id="pro-craft">
-      <div class="pro-sticky-track" id="proStickyTrack">
-        <div class="pro-sticky-viewport">
-          <div class="pro-container pro-sticky-stack">
-            <div class="pro-craft-head">
-              <span class="pro-eyebrow">DIRECT WITH JASON FRANKLIN</span>
-              <h2 class="pro-h2">
-                Television craft.<br />Zero agency middlemen.
-              </h2>
-            </div>
-
-            <div class="pro-sticky-grid">
-              <div class="pro-sticky-left">
-                <div class="pro-chapters" id="proChapters">
-                  <button class="pro-chapter is-active" data-chapter="0" type="button">
-                    <div class="pro-chapter__bar"><span></span></div>
-                    <div class="pro-chapter__body">
-                      <span class="pro-chapter__idx">01 · CONCEPT &amp; SCRIPT</span>
-                      <h3>Finding the story and shaping the script.</h3>
-                      <p>
-                        You work directly with Jason from the first conversation—developing the
-                        concept together so your message lands with broadcast clarity.
-                      </p>
-                    </div>
-                  </button>
-
-                  <button class="pro-chapter" data-chapter="1" type="button">
-                    <div class="pro-chapter__bar"><span></span></div>
-                    <div class="pro-chapter__body">
-                      <span class="pro-chapter__idx">02 · FILMING &amp; CREW</span>
-                      <h3>Executive producer oversight on every shoot.</h3>
-                      <p>
-                        Through JAFFLE Media, Jason manages filming and brings in the exact specialist
-                        crew your project needs—whether a lean shoot or a full campaign.
-                      </p>
-                    </div>
-                  </button>
-
-                  <button class="pro-chapter" data-chapter="2" type="button">
-                    <div class="pro-chapter__bar"><span></span></div>
-                    <div class="pro-chapter__body">
-                      <span class="pro-chapter__idx">03 · PICTURE &amp; AUDIO</span>
-                      <h3>The same care for 60 seconds as for prime-time TV.</h3>
-                      <p>
-                        From edit and grade to professionally produced audio, Jason ensures your
-                        audience sees, hears, and remembers your business.
-                      </p>
-                    </div>
-                  </button>
-                </div>
-              </div>
-
-              <div class="pro-sticky-right">
-                <div class="pro-cinema-frame">
-                  <div class="pro-cinema-slide is-active" data-slide="0">
-                    <img src="./assets/hero-cinema-rig.jpg" alt="Television and commercial cinema camera rig on set" />
-                    <div class="pro-cinema-hud">
-                      <span class="mono">01 · CONCEPT &amp; STORY DEVELOPMENT</span>
-                      <span class="mono">JAFFLE MEDIA · DIRECT WITH JASON</span>
-                    </div>
-                    <div class="pro-cinema-progress" aria-hidden="true"><span></span></div>
-                  </div>
-                  <div class="pro-cinema-slide" data-slide="1">
-                    <img src="./assets/work-watch-commercial.jpg" alt="Precision commercial cinematography detail" />
-                    <div class="pro-cinema-hud">
-                      <span class="mono">02 · BROADCAST-GRADE PRODUCTION</span>
-                      <span class="mono">TAILORED CREW · COMMERCIAL LIGHTING</span>
-                    </div>
-                    <div class="pro-cinema-progress" aria-hidden="true"><span></span></div>
-                  </div>
-                  <div class="pro-cinema-slide" data-slide="2">
-                    <img src="./assets/work-founder-doc.jpg" alt="Executive interview and audio storytelling production" />
-                    <div class="pro-cinema-hud">
-                      <span class="mono">03 · POST-PRODUCTION &amp; SOUND MIX</span>
-                      <span class="mono">PICTURE &amp; AUDIO MASTERED</span>
-                    </div>
-                    <div class="pro-cinema-progress" aria-hidden="true"><span></span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT JASON FRANKLIN — JAFFLE MEDIA -->
-    <section class="pro-section pro-about" id="pro-about">
-      <div class="pro-container">
-        <div class="pro-about-card spotlight-card pro-reveal">
-          <div class="pro-about__copy">
-            <span class="pro-eyebrow">ABOUT JASON FRANKLIN · JAFFLE MEDIA</span>
-            <h2 class="pro-h2">
-              Independent Television,<br />Video &amp; Audio Producer.
-            </h2>
-            <p class="pro-about__lead">
-              TV commercial-quality video and audio for your business, produced by a television
-              executive producer you work with directly.
-            </p>
-            <p>
-              Jason Franklin brings more than 25 years of television production experience to
-              businesses that want to tell their story on screen. Through his independent production
-              company, <strong>JAFFLE Media</strong>, he creates sizzle reels, promotional videos
-              and professionally produced audio for websites, campaigns and business presentations.
-            </p>
-            <p>
-              Jason was Executive Producer of <em>Better Homes &amp; Gardens</em> for the Seven
-              Network and Series Producer of <em>Destination Flavour</em> for SBS. His branded
-              content work includes <em>Storm Season</em> for Network Ten and NRMA Insurance. He
-              brings that same care to a 60-second website video as he does to a television
-              production, from finding the story and shaping the script to getting the picture and
-              sound right.
-            </p>
-            <p>
-              You work directly with Jason from the first conversation to final delivery. He
-              develops the concept with you, manages filming and post-production, and brings in the
-              crew your project needs. Whether you’re launching a product, introducing your business
-              or pitching an idea, Jason can turn it into something your audience can see, hear and
-              remember.
-            </p>
-            <div class="pro-about__actions">
-              <button class="pro-btn pro-btn--white pro-btn--bloom magnetic" data-open-booking type="button">
-                <span>Start a Conversation With Jason</span>
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <aside class="pro-about__aside" aria-label="Jason Franklin career highlights">
-            <div class="pro-about__portrait">
-              <img
-                src="./assets/jason-franklin.jpg"
-                alt="Jason Franklin — Founder and Executive Producer at JAFFLE Media"
-                loading="lazy"
-              />
-              <div class="pro-about__portrait-fade"></div>
-              <div class="pro-about__portrait-tag">
-                <strong>Jason Franklin</strong>
-                <span>Founder &amp; Executive Producer · JAFFLE Media</span>
-              </div>
-            </div>
-
-            <div class="pro-about__facts">
-              <div class="pro-about__fact">
-                <span class="mono">EXPERIENCE</span>
-                <strong>25+ Years in Television Production</strong>
-              </div>
-              <div class="pro-about__fact">
-                <span class="mono">SEVEN NETWORK</span>
-                <strong>Executive Producer — Better Homes &amp; Gardens</strong>
-              </div>
-              <div class="pro-about__fact">
-                <span class="mono">SBS</span>
-                <strong>Series Producer — Destination Flavour</strong>
-              </div>
-              <div class="pro-about__fact">
-                <span class="mono">NETWORK TEN &amp; NRMA INSURANCE</span>
-                <strong>Branded Content — Storm Season</strong>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- TELEVISION & BRANDED CREDITS — BENTO GRID -->
-    <section class="pro-section" id="pro-results">
+    <!-- ===================================================================== -->
+    <!-- SERVICES — CLEARLY SEPARATED: WEBSITE VIDEOS, SIZZLE REELS, AUDIO     -->
+    <!-- ===================================================================== -->
+    <section class="pro-section pro-engagements" id="services">
+      <div class="pro-engagements__aura" aria-hidden="true"></div>
       <div class="pro-container">
         <div class="pro-section__head pro-reveal">
-          <span class="pro-eyebrow">TELEVISION &amp; BRANDED CREDITS</span>
-          <h2 class="pro-h2">25+ years on Australia's biggest screens.</h2>
+          <span class="pro-eyebrow">SERVICES · JAFFLE MEDIA</span>
+          <h2 class="pro-h2">Clear productions. Direct with Jason.</h2>
           <p class="pro-sub">
-            Jason Franklin brings the discipline of flagship network television directly to
-            businesses launching products, introducing their brand, or pitching big ideas.
+            Commission a flagship website video, a high-impact sizzle reel or campaign, or
+            standalone broadcast audio—produced directly by Jason for businesses worldwide.
+          </p>
+          <div class="pro-slots-pill">
+            <span class="pro-slots-pill__dot" aria-hidden="true"></span>
+            <span>WORK DIRECTLY WITH JASON · REMOTE &amp; ON-LOCATION WORLDWIDE</span>
+          </div>
+        </div>
+
+        <div class="pro-tiers" id="proTiers">
+          <!-- Service 1: Website & Brand Videos -->
+          <div class="pro-tier spotlight-card tilt-card pro-tier-reveal" style="--tier-delay: 0ms">
+            <span class="pro-kicker">01 · INTRODUCE YOUR BUSINESS</span>
+            <h3>Website &amp; Brand Videos</h3>
+            <div class="pro-tier__price">60s &amp; Brand Films</div>
+            <p class="pro-tier__desc">
+              Television-grade clarity for homepages, company introductions, founder stories, and
+              executive presentations.
+            </p>
+            <ul>
+              <li style="--i: 0">Story discovery &amp; script shaping directly with Jason</li>
+              <li style="--i: 1">Broadcast-quality filming, framing &amp; lighting</li>
+              <li style="--i: 2">Complete editing, colour grade &amp; audio mix</li>
+              <li style="--i: 3">Same care for a 60-second film as prime-time TV</li>
+            </ul>
+            <button
+              class="pro-btn pro-btn--glass pro-btn--full magnetic"
+              data-open-booking
+              data-tier="Website & Brand Videos"
+              type="button"
+            >
+              Discuss Your Project
+            </button>
+          </div>
+
+          <!-- Service 2: Sizzle Reels & Campaigns -->
+          <div class="pro-tier pro-tier--featured spotlight-card tilt-card pro-tier-reveal" style="--tier-delay: 140ms">
+            <div class="pro-tier__beam" aria-hidden="true"></div>
+            <span class="pro-tier__badge">MOST POPULAR</span>
+            <span class="pro-kicker">02 · LAUNCH &amp; PITCH</span>
+            <h3>Sizzle Reels &amp; Campaigns</h3>
+            <div class="pro-tier__price">Promotional &amp; Branded</div>
+            <p class="pro-tier__desc">
+              High-energy sizzle reels, product launches, pitch films, and branded content engineered
+              to command immediate attention.
+            </p>
+            <ul>
+              <li style="--i: 0">High-impact sizzle reels &amp; promotional videos</li>
+              <li style="--i: 1">Concept development &amp; creative direction</li>
+              <li style="--i: 2">Specialist crew scaled locally or internationally</li>
+              <li style="--i: 3">Branded content campaigns &amp; broadcast deliverables</li>
+            </ul>
+            <button
+              class="pro-btn pro-btn--white pro-btn--bloom pro-btn--full magnetic"
+              data-open-booking
+              data-tier="Sizzle Reels & Campaigns"
+              type="button"
+            >
+              Discuss Your Project →
+            </button>
+          </div>
+
+          <!-- Service 3: Standalone Audio Production (With Own Sample & Enquiry Option) -->
+          <div class="pro-tier pro-tier--audio spotlight-card tilt-card pro-tier-reveal" style="--tier-delay: 280ms">
+            <span class="pro-tier__standalone-tag">BOOK ON ITS OWN</span>
+            <span class="pro-kicker">03 · STANDALONE AUDIO</span>
+            <h3>Audio Production</h3>
+            <div class="pro-tier__price">Broadcast Sound &amp; Mix</div>
+            <p class="pro-tier__desc">
+              Commission professionally produced audio on its own—for websites, brand campaigns,
+              presentations, voiceovers, and executive podcasts.
+            </p>
+
+            <ul>
+              <li style="--i: 0">Standalone commercial audio &amp; voiceover direction</li>
+              <li style="--i: 1">Broadcast-standard mastering &amp; sound design</li>
+              <li style="--i: 2">Audio for websites, campaigns &amp; presentations</li>
+              <li style="--i: 3">100% remote production &amp; delivery worldwide</li>
+            </ul>
+            <button
+              class="pro-btn pro-btn--glass pro-btn--full magnetic"
+              data-open-booking
+              data-tier="Standalone Audio Production"
+              type="button"
+            >
+              Enquire About Audio Only
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- OUR WORK — SHOWREEL & BUSINESS EXAMPLES FIRST, THEN BROADCAST CREDITS -->
+    <!-- ===================================================================== -->
+    <section class="pro-section" id="our-work">
+      <div class="pro-container">
+        <div class="pro-section__head pro-reveal">
+          <span class="pro-eyebrow">OUR WORK · SHOWREEL &amp; CREDITS</span>
+          <h2 class="pro-h2">Built for businesses. Proven on national television.</h2>
+          <p class="pro-sub">
+            From commercial sizzle reels and branded content campaigns to flagship Australian
+            television—explore the work Jason produces directly with clients.
           </p>
         </div>
 
         <div class="pro-bento">
-          <!-- Wide Credit 1: Better Homes & Gardens -->
-          <article class="pro-bento-card pro-bento-card--wide spotlight-card pro-reveal" data-case="bhg">
+          <!-- Business Example 1 (Strongest Commercial / Branded Content First!) -->
+          <article class="pro-bento-card pro-bento-card--wide spotlight-card pro-reveal" data-case="storm">
             <div class="pro-bento-card__media">
-              <img src="./assets/outcome-ev-track.jpg" alt="Flagship broadcast television production — Seven Network" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1784407089139-0ea7d4c10c0d?auto=format&fit=crop&w=1400&q=85" alt="Storm Season branded content campaign for Network Ten and NRMA Insurance" loading="lazy" />
               <div class="pro-bento-card__fade"></div>
-              <span class="pro-chip">Executive Producer</span>
+              <span class="pro-chip">Branded Content Campaign</span>
             </div>
             <div class="pro-bento-card__content">
-              <span class="pro-kicker">SEVEN NETWORK · FLAGSHIP TELEVISION</span>
-              <h3>Better Homes &amp; Gardens</h3>
+              <span class="pro-kicker">NRMA INSURANCE &amp; NETWORK TEN · BUSINESS EXAMPLE</span>
+              <h3>Storm Season — Branded Television Content</h3>
               <p>
-                Executive Producer for one of Australia's most iconic prime-time television shows—
-                directing high-volume commercial storytelling, crew leadership, and broadcast polish.
+                Flagship branded content created for NRMA Insurance and Network Ten—combining
+                compelling human storytelling with clear commercial positioning on national screens.
               </p>
-              <span class="pro-link-cue">Read Production Credit →</span>
+              <span class="pro-link-cue">Inspect Project Details →</span>
             </div>
           </article>
 
-          <!-- JAFFLE Media Credentials Card -->
+          <!-- Business Example 2: Primary Showreel & Worldwide Direct Production -->
           <div class="pro-bento-card pro-bento-card--stat spotlight-card pro-reveal">
-            <span class="pro-kicker">JAFFLE MEDIA · EXPERIENCE</span>
+            <span class="pro-kicker">JAFFLE MEDIA · PRIMARY SHOWREEL</span>
             <div class="pro-big-stat" data-count-to="25" data-suffix="+ Yrs">25+ Yrs</div>
             <p>
-              Independent television, video, and audio production led personally by Jason Franklin—
-              from 60-second website films to national broadcast series.
+              Watch Jason’s latest primary showreel—demonstrating commercial picture, pacing, and
+              audio craft delivered directly for businesses worldwide.
             </p>
+            <button class="pro-btn pro-btn--white pro-btn--full pro-work-reel-btn magnetic" id="workPlayReelBtn" type="button">
+              <span>▶ Watch Primary Showreel</span>
+            </button>
             <div class="pro-mini-metrics">
               <div>
-                <strong>Seven · SBS · Ten</strong>
-                <span>Broadcast Networks</span>
+                <strong>Worldwide</strong>
+                <span>Remote &amp; On-Location</span>
               </div>
               <div>
                 <strong>100% Direct</strong>
-                <span>First Call to Final Cut</span>
+                <span>Executive Producer</span>
               </div>
             </div>
           </div>
 
-          <!-- Credit 2: Destination Flavour -->
-          <article class="pro-bento-card spotlight-card pro-reveal" data-case="flavour">
+          <!-- Broadcast Credit 1: Better Homes & Gardens -->
+          <article class="pro-bento-card spotlight-card pro-reveal" data-case="bhg">
+            <div class="pro-bento-card__media">
+              <img src="./assets/outcome-ev-track.jpg" alt="Better Homes and Gardens — Seven Network Executive Producer" loading="lazy" />
+              <div class="pro-bento-card__fade"></div>
+              <span class="pro-chip">Executive Producer</span>
+            </div>
+            <div class="pro-bento-card__content">
+              <span class="pro-kicker">SEVEN NETWORK · BROADCAST CREDIT</span>
+              <h3>Better Homes &amp; Gardens</h3>
+              <p>
+                Executive Producer for one of Australia’s flagship prime-time television shows—
+                leading commercial story direction, crews, and broadcast polish.
+              </p>
+              <span class="pro-link-cue">Read Broadcast Credit →</span>
+            </div>
+          </article>
+
+          <!-- Broadcast Credit 2: Destination Flavour -->
+          <article class="pro-bento-card pro-bento-card--wide spotlight-card pro-reveal" data-case="flavour">
             <div class="pro-bento-card__media">
               <img src="https://images.unsplash.com/photo-1724156042356-43773ad5f8ce?auto=format&fit=crop&w=1400&q=85" alt="Destination Flavour — SBS Series Producer" loading="lazy" />
               <div class="pro-bento-card__fade"></div>
               <span class="pro-chip">Series Producer</span>
             </div>
             <div class="pro-bento-card__content">
-              <span class="pro-kicker">SBS · BROADCAST SERIES</span>
+              <span class="pro-kicker">SBS · BROADCAST CREDIT</span>
               <h3>Destination Flavour</h3>
               <p>
-                Series Producer crafting richly visual, story-first television built to keep
-                audiences watching from opening frame to final credit.
+                Series Producer for SBS—crafting rich, story-first visual television engineered to
+                keep audiences engaged from the opening frame to final credit.
               </p>
-              <span class="pro-link-cue">Read Production Credit →</span>
+              <span class="pro-link-cue">Read Broadcast Credit →</span>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
 
-          <!-- Credit 3: Storm Season (Network Ten & NRMA Insurance) -->
-          <article class="pro-bento-card pro-bento-card--wide spotlight-card pro-reveal" data-case="storm">
-            <div class="pro-bento-card__media">
-              <img src="https://images.unsplash.com/photo-1784407089139-0ea7d4c10c0d?auto=format&fit=crop&w=1400&q=85" alt="Storm Season branded content for Network Ten and NRMA Insurance" loading="lazy" />
-              <div class="pro-bento-card__fade"></div>
-              <span class="pro-chip">Branded Content</span>
-            </div>
-            <div class="pro-bento-card__content">
-              <span class="pro-kicker">NETWORK TEN &amp; NRMA INSURANCE</span>
-              <h3>Storm Season — Branded Television Content</h3>
+    <!-- ===================================================================== -->
+    <!-- ABOUT JASON — BIO + REAL PORTRAIT + DIRECT EP WORKFLOW FOLDED IN      -->
+    <!-- ===================================================================== -->
+    <section class="pro-about-group" id="about-jason">
+      <!-- Part 1: About Jason Franklin Editorial Bio Card -->
+      <div class="pro-section pro-about">
+        <div class="pro-container">
+          <div class="pro-about-card spotlight-card pro-reveal">
+            <div class="pro-about__copy">
+              <span class="pro-eyebrow">ABOUT JASON FRANKLIN · JAFFLE MEDIA</span>
+              <h2 class="pro-h2">
+                Independent Television,<br />Video &amp; Audio Producer.
+              </h2>
+              <p class="pro-about__lead">
+                TV commercial-quality video and audio for your business, produced by a television
+                executive producer you work with directly—wherever you are in the world.
+              </p>
               <p>
-                Branded content produced for Network Ten and NRMA Insurance—marrying compelling
-                human storytelling with unmistakable brand authority on national television.
+                Jason Franklin brings more than 25 years of television production experience to
+                businesses that want to tell their story on screen. Through his independent production
+                company, <strong>JAFFLE Media</strong>, he creates sizzle reels, promotional videos
+                and professionally produced audio for websites, campaigns and business presentations.
               </p>
-              <span class="pro-link-cue">Read Production Credit →</span>
+              <p>
+                Jason was Executive Producer of <em>Better Homes &amp; Gardens</em> for the Seven
+                Network and Series Producer of <em>Destination Flavour</em> for SBS. His branded
+                content work includes <em>Storm Season</em> for Network Ten and NRMA Insurance. He
+                brings that same care to a 60-second website video as he does to a television
+                production, from finding the story and shaping the script to getting the picture and
+                sound right.
+              </p>
+              <p>
+                You work directly with Jason from the first conversation to final delivery. He
+                develops the concept with you, manages filming and post-production, and brings in the
+                crew your project needs. Whether you’re launching a product, introducing your business
+                or pitching an idea, Jason can turn it into something your audience can see, hear and
+                remember.
+              </p>
+              <div class="pro-about__actions">
+                <button class="pro-btn pro-btn--white pro-btn--bloom magnetic" data-open-booking type="button">
+                  <span>Discuss Your Project</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
             </div>
-          </article>
+
+            <aside class="pro-about__aside" aria-label="Jason Franklin career highlights">
+              <div class="pro-about__portrait">
+                <img
+                  src="./assets/jason-franklin.jpg"
+                  alt="Jason Franklin — Founder and Executive Producer at JAFFLE Media"
+                  loading="lazy"
+                />
+                <div class="pro-about__portrait-fade"></div>
+                <div class="pro-about__portrait-tag">
+                  <strong>Jason Franklin</strong>
+                  <span>Founder &amp; Executive Producer · JAFFLE Media</span>
+                </div>
+              </div>
+
+              <div class="pro-about__facts">
+                <div class="pro-about__fact">
+                  <span class="mono">EXPERIENCE &amp; REACH</span>
+                  <strong>25+ Years in TV · Clients Worldwide</strong>
+                </div>
+                <div class="pro-about__fact">
+                  <span class="mono">SEVEN NETWORK</span>
+                  <strong>Executive Producer — Better Homes &amp; Gardens</strong>
+                </div>
+                <div class="pro-about__fact">
+                  <span class="mono">SBS</span>
+                  <strong>Series Producer — Destination Flavour</strong>
+                </div>
+                <div class="pro-about__fact">
+                  <span class="mono">NETWORK TEN &amp; NRMA INSURANCE</span>
+                  <strong>Branded Content — Storm Season</strong>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 2: Direct EP 3-Act Process (Folded Under About Jason) -->
+      <div class="pro-sticky-section" id="pro-craft">
+        <div class="pro-sticky-track" id="proStickyTrack">
+          <div class="pro-sticky-viewport">
+            <div class="pro-container pro-sticky-stack">
+              <div class="pro-craft-head">
+                <span class="pro-eyebrow">DIRECT WITH JASON FRANKLIN</span>
+                <h2 class="pro-h2">
+                  Television craft.<br />Zero agency middlemen.
+                </h2>
+              </div>
+
+              <div class="pro-sticky-grid">
+                <div class="pro-sticky-left">
+                  <div class="pro-chapters" id="proChapters">
+                    <button class="pro-chapter is-active" data-chapter="0" type="button">
+                      <div class="pro-chapter__bar"><span></span></div>
+                      <div class="pro-chapter__body">
+                        <span class="pro-chapter__idx">01 · CONCEPT &amp; SCRIPT (WORLDWIDE REMOTE)</span>
+                        <h3>Finding the story and shaping the script.</h3>
+                        <p>
+                          You work directly with Jason from the first conversation—developing the
+                          concept and script together online so your message lands with broadcast clarity.
+                        </p>
+                      </div>
+                    </button>
+
+                    <button class="pro-chapter" data-chapter="1" type="button">
+                      <div class="pro-chapter__bar"><span></span></div>
+                      <div class="pro-chapter__body">
+                        <span class="pro-chapter__idx">02 · FILMING &amp; LOCAL CREW</span>
+                        <h3>Executive producer oversight on every shoot.</h3>
+                        <p>
+                          Through JAFFLE Media, Jason directs filming on location or coordinates vetted
+                          local crews overseas with live remote direction—scaling the crew to your brief.
+                        </p>
+                      </div>
+                    </button>
+
+                    <button class="pro-chapter" data-chapter="2" type="button">
+                      <div class="pro-chapter__bar"><span></span></div>
+                      <div class="pro-chapter__body">
+                        <span class="pro-chapter__idx">03 · PICTURE &amp; AUDIO DELIVERY</span>
+                        <h3>The same care for 60 seconds as for prime-time TV.</h3>
+                        <p>
+                          From edit and colour grade to professionally produced audio, Jason manages
+                          post-production end-to-end so audiences see, hear, and remember your brand.
+                        </p>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pro-sticky-right">
+                  <div class="pro-cinema-frame">
+                    <div class="pro-cinema-slide is-active" data-slide="0">
+                      <img src="./assets/hero-cinema-rig.jpg" alt="Television and commercial cinema camera rig on set" />
+                      <div class="pro-cinema-hud">
+                        <span class="mono">01 · CONCEPT &amp; STORY DEVELOPMENT</span>
+                        <span class="mono">JAFFLE MEDIA · DIRECT WITH JASON</span>
+                      </div>
+                      <div class="pro-cinema-progress" aria-hidden="true"><span></span></div>
+                    </div>
+                    <div class="pro-cinema-slide" data-slide="1">
+                      <img src="./assets/work-watch-commercial.jpg" alt="Precision commercial cinematography detail" />
+                      <div class="pro-cinema-hud">
+                        <span class="mono">02 · BROADCAST-GRADE PRODUCTION</span>
+                        <span class="mono">LOCAL OR OVERSEAS CREW DIRECTION</span>
+                      </div>
+                      <div class="pro-cinema-progress" aria-hidden="true"><span></span></div>
+                    </div>
+                    <div class="pro-cinema-slide" data-slide="2">
+                      <img src="./assets/work-founder-doc.jpg" alt="Executive interview and audio storytelling production" />
+                      <div class="pro-cinema-hud">
+                        <span class="mono">03 · POST-PRODUCTION &amp; SOUND MIX</span>
+                        <span class="mono">PICTURE &amp; AUDIO MASTERED</span>
+                      </div>
+                      <div class="pro-cinema-progress" aria-hidden="true"><span></span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ENGAGEMENTS / SERVICES -->
-    <section class="pro-section pro-engagements" id="pro-process">
-      <div class="pro-engagements__aura" aria-hidden="true"></div>
-      <div class="pro-container">
-        <div class="pro-section__head pro-reveal">
-          <span class="pro-eyebrow">ENGAGEMENTS · JAFFLE MEDIA</span>
-          <h2 class="pro-h2">Turnkey production. Direct with Jason.</h2>
-          <p class="pro-sub">
-            Whether you’re launching a product, introducing your business, or pitching an idea,
-            Jason turns it into something your audience can see, hear, and remember.
-          </p>
-          <div class="pro-slots-pill">
-            <span class="pro-slots-pill__dot" aria-hidden="true"></span>
-            <span>WORK DIRECTLY WITH JASON · CONCEPT TO FINAL DELIVERY</span>
-          </div>
-        </div>
-
-        <div class="pro-tiers" id="proTiers">
-          <div class="pro-tier spotlight-card tilt-card pro-tier-reveal" style="--tier-delay: 0ms">
-            <span class="pro-kicker">INTRODUCE YOUR BUSINESS</span>
-            <h3>Website &amp; Brand Video</h3>
-            <div class="pro-tier__price">60-Second Flagship</div>
-            <ul>
-              <li style="--i: 0">Story discovery &amp; script shaping with Jason</li>
-              <li style="--i: 1">TV commercial-quality filming &amp; lighting</li>
-              <li style="--i: 2">Professionally produced audio &amp; sound mix</li>
-              <li style="--i: 3">Tailored for websites &amp; business presentations</li>
-            </ul>
-            <button class="pro-btn pro-btn--glass pro-btn--full magnetic" data-open-booking data-tier="Website & Brand Video" type="button">
-              Enquire About Website Video
-            </button>
-          </div>
-
-          <div class="pro-tier pro-tier--featured spotlight-card tilt-card pro-tier-reveal" style="--tier-delay: 140ms">
-            <div class="pro-tier__beam" aria-hidden="true"></div>
-            <span class="pro-tier__badge">MOST POPULAR</span>
-            <span class="pro-kicker">LAUNCH OR PITCH</span>
-            <h3>Sizzle Reels &amp; Campaigns</h3>
-            <div class="pro-tier__price">Campaign Production</div>
-            <ul>
-              <li style="--i: 0">High-impact sizzle reels &amp; promotional videos</li>
-              <li style="--i: 1">Full concept development &amp; creative direction</li>
-              <li style="--i: 2">Specialist crew scaled to your production needs</li>
-              <li style="--i: 3">Complete post-production, grade &amp; audio mastering</li>
-            </ul>
-            <button class="pro-btn pro-btn--white pro-btn--bloom pro-btn--full magnetic" data-open-booking data-tier="Sizzle Reel / Campaign" type="button">
-              Start a Conversation →
-            </button>
-          </div>
-
-          <div class="pro-tier spotlight-card tilt-card pro-tier-reveal" style="--tier-delay: 280ms">
-            <span class="pro-kicker">SERIES &amp; SOUND</span>
-            <h3>Branded Content &amp; Audio</h3>
-            <div class="pro-tier__price">Bespoke Scope</div>
-            <ul>
-              <li style="--i: 0">Branded content series &amp; multi-part stories</li>
-              <li style="--i: 1">Professionally produced business audio &amp; voice</li>
-              <li style="--i: 2">Keynote, pitch &amp; presentation screen media</li>
-              <li style="--i: 3">Direct executive-producer oversight throughout</li>
-            </ul>
-            <button class="pro-btn pro-btn--glass pro-btn--full magnetic" data-open-booking data-tier="Branded Content & Audio" type="button">
-              Discuss Your Project
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="pro-section" id="pro-faq">
+    <!-- ===================================================================== -->
+    <!-- FAQ — INCLUDING HOW INTERNATIONAL & OVERSEAS PROJECTS WORK            -->
+    <!-- ===================================================================== -->
+    <section class="pro-section" id="faq">
       <div class="pro-container pro-faq-wrap">
         <div class="pro-section__head pro-reveal">
-          <span class="pro-eyebrow">FAQ</span>
-          <h2 class="pro-h2">How working with Jason works.</h2>
+          <span class="pro-eyebrow">FAQ · WORKING WORLDWIDE</span>
+          <h2 class="pro-h2">Common questions.</h2>
         </div>
 
         <div class="pro-faq pro-reveal">
           <details open>
-            <summary>Do I work directly with Jason throughout the project?</summary>
+            <summary>How do international and overseas projects work?</summary>
+            <p>
+              <strong>Handled remotely by Jason from anywhere:</strong> initial discovery calls,
+              concept development, scriptwriting, creative direction, full post-production (editing,
+              colour grading, motion graphics), and all standalone audio production &amp; mastering.
+              <br /><br />
+              <strong>Filming when you are overseas:</strong> Jason can either travel to direct on
+              location, or arrange and direct a vetted local broadcast crew in your city—joining
+              live via real-time camera feed so you still get direct Executive Producer oversight
+              without unnecessary travel costs.
+            </p>
+          </details>
+          <details>
+            <summary>Can I book Audio Production on its own without video?</summary>
+            <p>
+              Yes. Standalone audio production—including commercial voiceovers, brand audio for
+              websites and presentations, sound design, and broadcast-standard mixing—can be booked
+              independently and delivered 100% remotely worldwide.
+            </p>
+          </details>
+          <details>
+            <summary>Do I work directly with Jason from start to finish?</summary>
             <p>
               Yes—from the very first conversation to final delivery. There are no account managers
               or junior handoffs. Jason develops the concept with you, manages filming and
@@ -489,21 +595,6 @@
               the script to getting both picture and sound right.
             </p>
           </details>
-          <details>
-            <summary>Do you also produce professional audio alongside video?</summary>
-            <p>
-              Yes. Through JAFFLE Media, Jason produces both commercial-quality video and
-              professionally produced audio for websites, campaigns, and business presentations.
-            </p>
-          </details>
-          <details>
-            <summary>What if we don't have a script or clear concept yet?</summary>
-            <p>
-              That is where Jason starts. Whether you are launching a product, introducing your
-              business, or pitching an idea, Jason helps uncover the real story and shapes the
-              script before filming begins.
-            </p>
-          </details>
         </div>
       </div>
     </section>
@@ -513,14 +604,14 @@
       <div class="pro-container">
         <div class="pro-closing-card spotlight-card pro-reveal">
           <div class="pro-closing-card__glow" aria-hidden="true"></div>
-          <span class="pro-eyebrow">JAFFLE MEDIA · DIRECT WITH JASON FRANKLIN</span>
+          <span class="pro-eyebrow">JAFFLE MEDIA · WORLDWIDE PRODUCTION</span>
           <h2 class="pro-h2">Give your audience something they can see, hear, and remember.</h2>
           <p class="pro-sub">
-            Start a direct conversation with Jason to talk through your story, timeline, and how
-            broadcast-quality video and audio can elevate your business.
+            Start a direct conversation with Jason Franklin to talk through your project, timeline,
+            and how broadcast-quality video or standalone audio can elevate your business.
           </p>
           <button class="pro-btn pro-btn--white pro-btn--bloom magnetic" data-open-booking type="button">
-            <span>Start a Conversation</span>
+            <span>Discuss Your Project</span>
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -532,37 +623,43 @@
 
   <footer class="pro-footer">
     <div class="pro-container pro-footer__inner">
-      <span class="pro-logo">JASON FRANKLIN<span>.</span></span>
-      <span>JAFFLE Media · Independent Television, Video &amp; Audio Producer</span>
-      <button class="pro-footer__link" data-open-booking type="button">Work Directly With Jason →</button>
+      <span class="pro-logo">
+        <span class="pro-logo__name">JASON FRANKLIN<span class="pro-logo__dot">.</span></span>
+      </span>
+      <span>JAFFLE Media · Broadcast-Quality Video &amp; Audio Worldwide</span>
+      <button class="pro-footer__link" data-open-booking type="button">Discuss Your Project →</button>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- INTERACTIVE MODALS (Showreel Theater, Broadcast Credit, Enquiry)      -->
+  <!-- INTERACTIVE MODALS (Showreel Theater, Project Details, Enquiry Form)  -->
   <!-- ===================================================================== -->
 
-  <div class="modal" id="reelModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Jason Franklin Showreel Theater">
+  <div class="modal" id="reelModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Jason Franklin Primary Showreel">
     <div class="modal__backdrop" data-close-modal></div>
     <div class="modal__dialog modal__dialog--wide">
       <div class="modal__header">
         <div>
-          <span class="modal__eyebrow">JAFFLE MEDIA · PRODUCTION SHOWREEL</span>
-          <h3 class="modal__title" id="reelModalTitle">Jason Franklin — Television &amp; Commercial Reel</h3>
+          <span class="modal__eyebrow">JAFFLE MEDIA · PRIMARY SHOWREEL</span>
+          <h3 class="modal__title" id="reelModalTitle">Jason Franklin — Primary Showreel</h3>
         </div>
         <button class="modal__close" data-close-modal type="button" aria-label="Close modal">✕</button>
       </div>
-      <div class="reel-stage" id="modalVimeoSlot"></div>
+      <div class="reel-stage">
+        <video
+          id="modalReelVideo"
+          src="./assets/jason-showreel.mp4"
+          controls
+          playsinline
+          webkit-playsinline
+          preload="metadata"
+        ></video>
+      </div>
       <div class="reel-controls">
-        <span class="mono reel-hint">HOSTED ON VIMEO · DIRECTED &amp; PRODUCED BY JASON FRANKLIN</span>
-        <a
-          class="reel-ext-link"
-          href="https://vimeo.com/599446048"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Open on Vimeo ↗
-        </a>
+        <span class="mono reel-hint">JAFFLE MEDIA · PRODUCED BY JASON FRANKLIN</span>
+        <button class="reel-ext-link" data-open-booking type="button">
+          Discuss Your Project →
+        </button>
       </div>
     </div>
   </div>
@@ -572,7 +669,7 @@
     <div class="modal__dialog">
       <div class="modal__header">
         <div>
-          <span class="modal__eyebrow" id="caseEyebrow">BROADCAST CREDIT</span>
+          <span class="modal__eyebrow" id="caseEyebrow">PRODUCTION CREDIT</span>
           <h3 class="modal__title" id="caseTitle">Production Title</h3>
         </div>
         <button class="modal__close" data-close-modal type="button" aria-label="Close modal">✕</button>
@@ -595,25 +692,25 @@
         </div>
         <div class="case-actions">
           <button class="modal-cta-btn" data-open-booking type="button">
-            Bring This Standard to Your Business →
+            Discuss Your Project →
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Start a Conversation with Jason Franklin">
+  <div class="modal" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Discuss Your Project with Jason Franklin">
     <div class="modal__backdrop" data-close-modal></div>
     <div class="modal__dialog modal__dialog--form">
       <div class="modal__header">
         <div>
-          <span class="modal__eyebrow">JAFFLE MEDIA · DIRECT ENQUIRY</span>
-          <h3 class="modal__title">Work Directly With Jason</h3>
+          <span class="modal__eyebrow">JAFFLE MEDIA · DIRECT TO JASON FRANKLIN</span>
+          <h3 class="modal__title">Discuss Your Project</h3>
         </div>
         <button class="modal__close" data-close-modal type="button" aria-label="Close modal">✕</button>
       </div>
 
-      <form class="booking-form" id="bookingForm">
+      <form class="booking-form" id="bookingForm" novalidate>
         <div class="form-row">
           <label>
             Your Name
@@ -625,13 +722,20 @@
           </label>
         </div>
 
+        <label>
+          Location / Timezone <span class="form-optional">(optional — we work worldwide)</span>
+          <input type="text" name="location" placeholder="Sydney, London, New York, Singapore..." />
+        </label>
+
         <div class="form-group">
-          <span class="form-label">What are you looking to produce?</span>
-          <div class="pill-select" id="budgetPills">
-            <button type="button" data-value="Website & Brand Video">Website Video</button>
-            <button type="button" class="is-selected" data-value="Sizzle Reel / Campaign">Sizzle / Campaign</button>
-            <button type="button" data-value="Branded Content & Audio">Content &amp; Audio</button>
+          <span class="form-label">What are you looking to commission?</span>
+          <div class="pill-select pill-select--4" id="servicePills">
+            <button type="button" data-value="Website & Brand Videos">Website Video</button>
+            <button type="button" class="is-selected" data-value="Sizzle Reels & Campaigns">Sizzle / Campaign</button>
+            <button type="button" data-value="Standalone Audio Production">Audio Only</button>
+            <button type="button" data-value="Branded Content">Branded Content</button>
           </div>
+          <input type="hidden" name="service" id="selectedServiceInput" value="Sizzle Reels & Campaigns" />
         </div>
 
         <label>
@@ -639,25 +743,27 @@
           <textarea
             name="vision"
             rows="3"
-            placeholder="Launching a product, introducing your business, or pitching an idea? Share your timeline and goals..."
+            placeholder="Launching a product, introducing your business, pitching an idea, or booking standalone audio? Share your goals and timeline..."
             required
           ></textarea>
         </label>
 
-        <button class="modal-cta-btn modal-cta-btn--full" type="submit">
-          Send Direct to Jason →
+        <p class="form-error" id="bookingError" hidden></p>
+
+        <button class="modal-cta-btn modal-cta-btn--full" id="bookingSubmitBtn" type="submit">
+          Discuss Your Project →
         </button>
         <p class="form-note">Direct to Jason Franklin at JAFFLE Media — no account managers.</p>
       </form>
 
       <div class="booking-success" id="bookingSuccess" hidden>
         <div class="booking-success__icon">✓</div>
-        <h4>Enquiry Ready</h4>
-        <p>
-          Thanks—this is an interactive preview. On the live build, this routes straight to Jason
-          Franklin at JAFFLE Media.
-        </p>
-        <button class="modal-cta-btn" data-close-modal type="button">Back to Site</button>
+        <h4 id="bookingSuccessTitle">Enquiry Captured</h4>
+        <p id="bookingSuccessMsg"></p>
+        <div class="booking-success__actions">
+          <a class="modal-cta-btn" id="bookingMailtoLink" href="#" hidden>Open in Email App →</a>
+          <button class="modal-cta-btn modal-cta-btn--ghost" data-close-modal type="button">Back to Site</button>
+        </div>
       </div>
     </div>
   </div>
